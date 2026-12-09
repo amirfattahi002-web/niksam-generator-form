@@ -5,575 +5,880 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075b43">
 <title>فرم هوشمند نیک‌سام ژنراتور</title>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
 :root{
- --green:#075b43;--dark:#063d30;--light:#eaf4ef;
- --gold:#c5a45b;--text:#20332c;--muted:#718078;
- --line:#dce8e1;--bg:#f3f7f4;
+  --green:#075b43;
+  --green2:#087653;
+  --light:#eaf5ef;
+  --dark:#17352b;
+  --text:#263b32;
+  --muted:#75877e;
+  --border:#dce8e1;
+  --white:#fff;
+  --red:#c0392b;
 }
+
 *{box-sizing:border-box}
-body{margin:0;padding:20px 12px;background:var(--bg);
-font-family:Tahoma,Arial,sans-serif;color:var(--text)}
-.wrap{max-width:760px;margin:auto}
-.brand{display:flex;align-items:center;justify-content:space-between;
-margin-bottom:16px;gap:12px}
-.logo{font-size:25px;font-weight:900;color:var(--green)}
-.logo small{display:block;font-size:10px;letter-spacing:3px;margin-top:4px}
-.tag{font-size:11px;color:var(--green);background:white;
-padding:10px 13px;border-radius:30px;border:1px solid var(--line)}
-.panel{background:white;border:1px solid var(--line);border-radius:20px;
-overflow:hidden;box-shadow:0 12px 35px #123c2410}
-.hero{padding:25px;background:linear-gradient(120deg,var(--dark),var(--green));color:white}
-.hero h1{font-size:21px;margin:0 0 10px}
-.hero p{font-size:12px;line-height:2;color:#e4f0e9;margin:0}
-.progress{height:5px;background:#dfe9e2}
-.bar{height:5px;width:16.6%;background:var(--gold);transition:.3s}
-.content{padding:24px}
-.step{display:none}.step.active{display:block}
-.stephead{display:flex;gap:12px;align-items:center;margin-bottom:22px}
-.num{background:var(--light);color:var(--green);width:38px;height:38px;
-border-radius:12px;display:grid;place-items:center;font-weight:bold}
-h2{font-size:17px;margin:0}
-.stephead p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.field{margin-bottom:16px}.full{grid-column:1/-1}
-label,.legend{display:block;font-size:12px;font-weight:bold;margin-bottom:8px}
-input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);
-border-radius:10px;font:inherit;font-size:13px;color:var(--text);background:white}
-input:focus,select:focus,textarea:focus{outline:2px solid #075b4325;border-color:var(--green)}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.choice{position:relative;cursor:pointer}
-.choice input{position:absolute;opacity:0;width:1px;height:1px}
-.choice span{display:flex;align-items:center;gap:8px;border:1px solid var(--line);
-border-radius:10px;padding:12px;font-size:12px;min-height:44px}
-.choice span:before{content:"";width:14px;height:14px;border:1px solid #aebeb4;
-border-radius:4px;flex:none}
-.choice input:checked+span{background:var(--light);border-color:var(--green);color:var(--green)}
-.choice input:checked+span:before{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 3px white}
-.hint{font-size:11px;color:var(--muted);line-height:2;margin-top:7px}
-.info{background:#f0f6f2;border-right:3px solid var(--green);padding:12px;
-border-radius:9px;font-size:11px;line-height:2;margin:12px 0 17px}
-.equipment{display:grid;grid-template-columns:1fr 100px;gap:10px;
-align-items:center;padding:11px 0;border-bottom:1px solid #edf1ed}
-.equipment label{margin:0;font-size:12px}
-.equipment small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.equipment input{padding:10px;text-align:center}
-.section-title{font-size:13px;font-weight:bold;color:var(--green);
-margin:18px 0 10px}
-.custom-row{border:1px dashed #b6cbbd;padding:13px;border-radius:12px;margin-bottom:10px}
-.custom-row button{margin-top:8px}
-.actions{display:flex;justify-content:space-between;gap:10px;
-margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
-button{border:0;border-radius:10px;padding:13px 20px;font:inherit;
-font-weight:bold;cursor:pointer}
-.primary{background:var(--green);color:white}
-.secondary{background:#edf2ee;color:#40584b}
-button:disabled{opacity:.5}
+
+body{
+  margin:0;
+  background:#f3f7f4;
+  color:var(--text);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  line-height:1.8;
+}
+
+.container{
+  max-width:850px;
+  margin:30px auto;
+  padding:15px;
+}
+
+.header{
+  background:linear-gradient(135deg,#06432f,#087653);
+  color:white;
+  padding:28px 25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(7,91,67,.16);
+}
+
+.logo{
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.header p{
+  margin:5px 0 0;
+  color:#d5eee2;
+  font-size:14px;
+}
+
+.header .tag{
+  display:inline-block;
+  margin-top:13px;
+  padding:5px 15px;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:30px;
+  font-size:12px;
+}
+
+.progress{
+  display:flex;
+  gap:7px;
+  margin:22px 0;
+}
+
+.progress span{
+  height:6px;
+  flex:1;
+  background:#dce8e1;
+  border-radius:20px;
+}
+
+.progress span.active{background:var(--green2)}
+
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:18px;
+  box-shadow:0 5px 20px rgba(20,60,40,.035);
+}
+
+.step-title{
+  font-size:19px;
+  font-weight:800;
+  color:var(--green);
+  margin:0 0 5px;
+}
+
+.step-desc{
+  font-size:13px;
+  color:var(--muted);
+  margin:0 0 22px;
+}
+
+.field{margin-bottom:17px}
+
+label{
+  display:block;
+  font-weight:600;
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+input,select,textarea{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:12px 13px;
+  font-family:inherit;
+  font-size:14px;
+  color:var(--text);
+  background:#fff;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--green2);
+  box-shadow:0 0 0 3px rgba(8,118,83,.09);
+}
+
+textarea{resize:vertical;min-height:100px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:11px;
+  cursor:pointer;
+  font-size:13px;
+  transition:.2s;
+  margin:0;
+}
+
+.option:has(input:checked){
+  border-color:var(--green2);
+  background:var(--light);
+  color:var(--green);
+}
+
+.option input{
+  width:auto;
+  accent-color:var(--green);
+  margin:0;
+}
+
+.equipment-group{
+  margin:18px 0;
+  padding:15px;
+  background:#f8fbf9;
+  border:1px solid var(--border);
+  border-radius:13px;
+}
+
+.equipment-group h3{
+  color:var(--green);
+  font-size:14px;
+  margin:0 0 12px;
+}
+
+.equipment-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.equipment-item{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px;
+}
+
+.equipment-item label{
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.equipment-item input{
+  padding:9px 10px;
+}
+
+.custom-row{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+
+.info{
+  background:#edf7f1;
+  border-right:4px solid var(--green2);
+  border-radius:9px;
+  padding:12px;
+  font-size:12px;
+  color:#315d49;
+  margin:12px 0;
+}
+
+.navigation{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+button{
+  font-family:inherit;
+  border:0;
+  border-radius:11px;
+  padding:13px 20px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.primary{
+  background:var(--green);
+  color:white;
+  flex:1;
+}
+
+.primary:hover{background:#064331}
+
+.secondary{
+  background:#edf2ee;
+  color:var(--dark);
+}
+
+.submit-btn{
+  width:100%;
+  background:var(--green);
+  color:white;
+  margin-top:15px;
+}
+
 .hidden{display:none!important}
-.footer{text-align:center;color:#8b9b91;font-size:10px;padding:18px}
-.result{background:#eaf4ef;border:1px solid #c9dfd0;padding:16px;
-border-radius:12px;line-height:2;margin:15px 0}
-.result strong{color:var(--green);font-size:22px}
-@media(max-width:550px){
- body{padding:10px 7px}.content{padding:18px 14px}
- .hero{padding:21px 17px}.grid,.choices{grid-template-columns:1fr}
- .tag{font-size:9px}.logo{font-size:21px}
+
+.required{color:var(--red)}
+
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:15px;
+}
+
+.success{
+  background:#e9f7ee;
+  border:1px solid #b8dfc7;
+  color:#17633b;
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+  margin-top:15px;
+}
+
+@media(max-width:600px){
+  .container{margin:10px auto;padding:10px}
+  .card{padding:18px}
+  .grid,.options,.equipment-grid{grid-template-columns:1fr}
+  .logo{font-size:23px}
+  .navigation{flex-direction:column-reverse}
 }
 </style>
 </head>
+
 <body>
-<div class="wrap">
- <div class="brand">
-  <div class="logo">NIK SAM<small>GENERATOR</small></div>
-  <div class="tag">مشاوره تخصصی دیزل ژنراتور</div>
- </div>
+<div class="container">
 
- <main class="panel">
-  <header class="hero">
-   <h1>فرم هوشمند نیازسنجی دیزل ژنراتور</h1>
-   <p>با تکمیل چند مرحله کوتاه، نیاز پروژه خود را مشخص کنید تا کارشناسان نیک‌سام مناسب‌ترین راهکار را به شما پیشنهاد دهند.</p>
+  <header class="header">
+    <div class="logo">نیک‌سام ژنراتور</div>
+    <p>فرم هوشمند نیازسنجی دیزل ژنراتور</p>
+    <div class="tag">تأمین برق اضطراری مطمئن</div>
   </header>
-  <div class="progress"><div class="bar" id="bar"></div></div>
 
-  <form id="form" class="content" novalidate>
+  <div class="progress" id="progress">
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
 
-   <!-- مرحله اول -->
-   <section class="step active">
-    <div class="stephead"><div class="num">۱</div><div>
-     <h2>اطلاعات مشتری</h2><p>مشخصات تماس و محل پروژه را وارد کنید.</p>
-    </div></div>
-    <div class="grid">
-     <div class="field">
-      <label>نام و نام خانوادگی <b>*</b></label>
-      <input name="name" required placeholder="نام شما">
-     </div>
-     <div class="field">
-      <label>شماره تماس <b>*</b></label>
-      <input name="phone" required inputmode="tel" placeholder="09xxxxxxxxx" pattern="09[0-9]{9}">
-     </div>
-     <div class="field full">
-      <label>نام شرکت یا مجموعه (اختیاری)</label>
-      <input name="company" placeholder="نام شرکت">
-     </div>
-     <div class="field full">
-      <label>شهر محل پروژه <b>*</b></label>
-      <input name="city" required placeholder="مثلاً تهران">
-     </div>
-    </div>
-   </section>
+  <form id="leadForm">
 
-   <!-- مرحله دوم -->
-   <section class="step">
-    <div class="stephead"><div class="num">۲</div><div>
-     <h2>نوع فضای مورد استفاده</h2><p>تجهیزات متناسب با انتخاب شما نمایش داده می‌شوند.</p>
-    </div></div>
-    <div class="field">
-     <label>ژنراتور برای چه نوع فضایی نیاز دارید؟ <b>*</b></label>
-     <div class="choices">
-      <label class="choice"><input type="radio" name="use" value="ساختمان مسکونی" required><span>🏢 ساختمان مسکونی</span></label>
-      <label class="choice"><input type="radio" name="use" value="تجاری و اداری"><span>🏬 تجاری و اداری</span></label>
-      <label class="choice"><input type="radio" name="use" value="کارخانه و صنعتی"><span>🏭 کارخانه و صنعتی</span></label>
-      <label class="choice"><input type="radio" name="use" value="سردخانه"><span>❄️ سردخانه</span></label>
-      <label class="choice"><input type="radio" name="use" value="مرغداری"><span>🐔 مرغداری</span></label>
-      <label class="choice"><input type="radio" name="use" value="گلخانه"><span>🌱 گلخانه</span></label>
-      <label class="choice"><input type="radio" name="use" value="بیمارستان و درمانی"><span>🏥 بیمارستان و درمانی</span></label>
-      <label class="choice"><input type="radio" name="use" value="پروژه ساختمانی و عمرانی"><span>🚧 پروژه ساختمانی و عمرانی</span></label>
-      <label class="choice"><input type="radio" name="use" value="کشاورزی"><span>🌾 کشاورزی</span></label>
-      <label class="choice"><input type="radio" name="use" value="سایر"><span>سایر موارد</span></label>
-     </div>
-    </div>
+    <!-- مرحله اول -->
+    <section class="card step">
+      <h2 class="step-title">۱. اطلاعات مشتری</h2>
+      <p class="step-desc">لطفاً اطلاعات تماس خود را وارد کنید.</p>
 
-    <div id="residential" class="hidden">
-     <div class="section-title">🏢 اطلاعات ساختمان مسکونی</div>
-     <div class="grid">
-      <div class="field">
-       <label>تعداد واحدهای ساختمان</label>
-       <input type="number" min="1" name="units" placeholder="مثلاً ۱۲">
+      <div class="grid">
+        <div class="field">
+          <label>نام و نام خانوادگی <span class="required">*</span></label>
+          <input name="name" required placeholder="نام شما">
+        </div>
+
+        <div class="field">
+          <label>شماره تماس <span class="required">*</span></label>
+          <input name="phone" required inputmode="tel" placeholder="09xxxxxxxxx">
+        </div>
       </div>
+
       <div class="field">
-       <label>سیستم آتش‌نشانی</label>
-       <select name="fire">
-        <option value="">انتخاب کنید</option>
-        <option>دارد</option><option>ندارد</option><option>اطلاع ندارم</option>
-       </select>
+        <label>نام شرکت یا مجموعه (اختیاری)</label>
+        <input name="company" placeholder="نام شرکت یا مجموعه">
       </div>
-     </div>
-    </div>
-   </section>
 
-   <!-- مرحله سوم -->
-   <section class="step">
-    <div class="stephead"><div class="num">۳</div><div>
-     <h2>انتخاب تجهیزات مصرف‌کننده</h2>
-     <p>تعداد تجهیزات موردنیاز را مشخص کنید.</p>
-    </div></div>
+      <div class="field">
+        <label>شهر محل پروژه <span class="required">*</span></label>
+        <input name="city" required placeholder="مثلاً تهران، اصفهان، مشهد">
+      </div>
+    </section>
 
-    <div class="section-title">💡 تجهیزات عمومی (مشترک بین همه فضاها)</div>
-    <div id="commonList"></div>
+    <!-- مرحله دوم -->
+    <section class="card step hidden">
+      <h2 class="step-title">۲. مشخصات پروژه</h2>
+      <p class="step-desc">نوع محل مورد نظر را انتخاب کنید.</p>
 
-    <div class="section-title">⚙️ تجهیزات اختصاصی فضای انتخاب‌شده</div>
-    <div id="specificList"></div>
+      <div class="field">
+        <label>نوع محل یا کاربری پروژه <span class="required">*</span></label>
+        <select name="project" id="project" required>
+          <option value="">انتخاب کنید</option>
+          <option value="مسکونی / ساختمان">مسکونی / ساختمان</option>
+          <option value="تجاری / اداری">تجاری / اداری</option>
+          <option value="کارخانه / صنعتی">کارخانه / صنعتی</option>
+          <option value="سردخانه">سردخانه</option>
+          <option value="مرغداری">مرغداری</option>
+          <option value="گلخانه">گلخانه</option>
+          <option value="بیمارستان / درمانی">بیمارستان / درمانی</option>
+          <option value="پروژه ساختمانی">پروژه ساختمانی</option>
+          <option value="کشاورزی">کشاورزی</option>
+          <option value="سایر">سایر</option>
+        </select>
+      </div>
 
-    <div class="section-title">➕ تجهیزات دیگر</div>
-    <div class="hint">اگر تجهیزی در فهرست بالا وجود ندارد، نام و تعداد آن را اضافه کنید.</div>
-    <div id="customList"></div>
-    <button type="button" class="secondary" id="addCustom">+ افزودن تجهیز دیگر</button>
-    <div class="info">تعداد تجهیزات را وارد کنید. توان هر دستگاه به‌صورت تقریبی برآورد می‌شود. در صورت اطلاع از توان واقعی دستگاه، آن را در کادر مربوط وارد کنید.</div>
-   </section>
+      <div class="field hidden" id="unitsField">
+        <label>تعداد واحدهای ساختمان</label>
+        <input type="number" name="units" min="1" placeholder="تعداد واحد">
+      </div>
 
-   <!-- مرحله چهارم -->
-   <section class="step">
-    <div class="stephead"><div class="num">۴</div><div>
-     <h2>شرایط برق و محل نصب</h2><p>مشخصات برق و محیط نصب ژنراتور را تعیین کنید.</p>
-    </div></div>
-    <div class="field">
-     <label>نوع برق موردنیاز</label>
-     <div class="choices">
-      <label class="choice"><input type="radio" name="phase" value="تک‌فاز"><span>برق تک‌فاز</span></label>
-      <label class="choice"><input type="radio" name="phase" value="سه‌فاز"><span>برق سه‌فاز</span></label>
-      <label class="choice"><input type="radio" name="phase" value="نیاز به راهنمایی"><span>نیاز به راهنمایی دارم</span></label>
-     </div>
-    </div>
-    <div class="field">
-     <label>محل نصب ژنراتور</label>
-     <div class="choices">
-      <label class="choice"><input type="radio" name="place" value="فضای باز"><span>فضای باز</span></label>
-      <label class="choice"><input type="radio" name="place" value="داخل ساختمان"><span>داخل ساختمان</span></label>
-      <label class="choice"><input type="radio" name="place" value="موتورخانه"><span>موتورخانه</span></label>
-      <label class="choice"><input type="radio" name="place" value="اتاقک اختصاصی"><span>اتاقک اختصاصی</span></label>
-      <label class="choice"><input type="radio" name="place" value="پشت‌بام"><span>پشت‌بام</span></label>
-      <label class="choice"><input type="radio" name="place" value="هنوز مشخص نیست"><span>هنوز مشخص نیست</span></label>
-     </div>
-    </div>
-   </section>
+      <div class="field">
+        <label>محل نصب ژنراتور</label>
+        <select name="location">
+          <option value="">انتخاب کنید</option>
+          <option>فضای باز</option>
+          <option>داخل ساختمان</option>
+          <option>موتورخانه</option>
+          <option>اتاق اختصاصی</option>
+          <option>پشت‌بام</option>
+          <option>هنوز مشخص نیست</option>
+        </select>
+      </div>
 
-   <!-- مرحله پنجم -->
-   <section class="step">
-    <div class="stephead"><div class="num">۵</div><div>
-     <h2>امکانات و خدمات جانبی</h2><p>امکانات موردنیاز ژنراتور خود را انتخاب کنید.</p>
-    </div></div>
-    <div class="field">
-     <label>🔇 آیا به کانوپی نیاز دارید؟</label>
-     <div class="info">کانوپی محفظه فلزی اطراف ژنراتور است که با پنل‌های عایق صوتی، صدای دستگاه را کاهش می‌دهد و از آن در برابر شرایط محیطی و دسترسی غیرمجاز محافظت می‌کند.</div>
-     <div class="choices">
-      <label class="choice"><input type="radio" name="canopy" value="بله"><span>بله، نیاز دارم</span></label>
-      <label class="choice"><input type="radio" name="canopy" value="خیر"><span>خیر</span></label>
-      <label class="choice"><input type="radio" name="canopy" value="نیاز به مشاوره"><span>نیاز به راهنمایی دارم</span></label>
-     </div>
-    </div>
-    <div class="field">
-     <label>🔄 آیا به تابلو چنج‌اور اتوماتیک (ATS) نیاز دارید؟</label>
-     <div class="info">تابلو ATS هنگام قطع برق شهر، به‌صورت خودکار فرمان روشن شدن ژنراتور را صادر می‌کند و برق مصرف‌کننده‌ها را به ژنراتور منتقل می‌کند. پس از وصل مجدد برق شهر، بار را به برق شهر برمی‌گرداند.</div>
-     <div class="choices">
-      <label class="choice"><input type="radio" name="ats" value="بله"><span>بله، نیاز دارم</span></label>
-      <label class="choice"><input type="radio" name="ats" value="خیر"><span>خیر</span></label>
-      <label class="choice"><input type="radio" name="ats" value="نیاز به مشاوره"><span>نیاز به راهنمایی دارم</span></label>
-     </div>
-    </div>
-    <div class="field">
-     <label>🛠️ خدمات و تجهیزات جانبی موردنیاز</label>
-     <div class="choices">
-      <label class="choice"><input type="checkbox" name="extras" value="تابلو برق و کنترل"><span>تابلو برق و کنترل</span></label>
-      <label class="choice"><input type="checkbox" name="extras" value="مخزن سوخت اضافه"><span>مخزن سوخت اضافه</span></label>
-      <label class="choice"><input type="checkbox" name="extras" value="نصب و راه‌اندازی"><span>نصب و راه‌اندازی</span></label>
-      <label class="choice"><input type="checkbox" name="extras" value="حمل و جابه‌جایی"><span>حمل و جابه‌جایی</span></label>
-      <label class="choice"><input type="checkbox" name="extras" value="سرویس و نگهداری"><span>سرویس و نگهداری</span></label>
-      <label class="choice"><input type="checkbox" name="extras" value="بازدید محل"><span>بازدید محل</span></label>
-      <label class="choice"><input type="checkbox" name="extras" value="تأمین قطعات"><span>تأمین قطعات</span></label>
-     </div>
-    </div>
-   </section>
+      <div class="field">
+        <label>نوع برق مجموعه</label>
+        <div class="options">
+          <label class="option"><input type="radio" name="phase" value="تک‌فاز"> تک‌فاز</label>
+          <label class="option"><input type="radio" name="phase" value="سه‌فاز"> سه‌فاز</label>
+          <label class="option"><input type="radio" name="phase" value="اطلاع ندارم"> اطلاع ندارم</label>
+        </div>
+      </div>
+    </section>
 
-   <!-- مرحله ششم -->
-   <section class="step">
-    <div class="stephead"><div class="num">۶</div><div>
-     <h2>زمان‌بندی و ثبت درخواست</h2><p>درخواست شما آماده ارسال به کارشناسان نیک‌سام است.</p>
-    </div></div>
-    <div class="field">
-     <label>🗓️ چه زمانی به ژنراتور نیاز دارید؟</label>
-     <div class="choices">
-      <label class="choice"><input type="radio" name="timing" value="فوری"><span>فوری</span></label>
-      <label class="choice"><input type="radio" name="timing" value="تا یک ماه آینده"><span>تا یک ماه آینده</span></label>
-      <label class="choice"><input type="radio" name="timing" value="یک تا سه ماه آینده"><span>یک تا سه ماه آینده</span></label>
-      <label class="choice"><input type="radio" name="timing" value="بیش از سه ماه آینده"><span>بیش از سه ماه آینده</span></label>
-      <label class="choice"><input type="radio" name="timing" value="در حال بررسی"><span>در حال بررسی و استعلام</span></label>
-     </div>
-    </div>
-    <div id="estimate" class="result hidden"></div>
-    <div class="field">
-     <label>📝 توضیحات تکمیلی شما</label>
-     <textarea name="notes" rows="4" placeholder="اگر نکته، درخواست یا توضیح دیگری دارید اینجا بنویسید..."></textarea>
-    </div>
-    <div class="info">توان نمایش‌داده‌شده صرفاً برآورد اولیه بر اساس مقادیر تقریبی است. انتخاب نهایی ژنراتور به بررسی توان واقعی، جریان راه‌اندازی موتورها، ضریب هم‌زمانی و شرایط پروژه نیاز دارد.</div>
-   </section>
+    <!-- مرحله سوم -->
+    <section class="card step hidden">
+      <h2 class="step-title">۳. تجهیزات و مصرف‌کننده‌ها</h2>
+      <p class="step-desc">
+        لطفاً تعداد تجهیزات موجود در مجموعه را وارد کنید.
+        اگر تجهیزی در مجموعه شما وجود ندارد، عدد صفر یا فیلد را خالی بگذارید.
+      </p>
 
-   <div class="actions">
-    <button type="button" class="secondary" id="back" disabled>مرحله قبل</button>
-    <button type="button" class="primary" id="next">مرحله بعد</button>
-    <button type="submit" class="primary hidden" id="submit">ثبت درخواست</button>
-   </div>
+      <div class="info">
+        نیازی به دانستن توان یا مشخصات فنی تجهیزات نیست؛ فقط تعداد هر مورد را وارد کنید.
+      </div>
+
+      <div class="equipment-group">
+        <h3>مصرف‌کننده‌های عمومی</h3>
+        <div class="equipment-grid" id="commonEquipment">
+          <div class="equipment-item">
+            <label>تعداد لامپ‌ها</label>
+            <input type="number" min="0" name="تعداد لامپ‌ها" placeholder="تعداد" class="qty">
+          </div>
+          <div class="equipment-item">
+            <label>تعداد پریزها</label>
+            <input type="number" min="0" name="تعداد پریزها" placeholder="تعداد" class="qty">
+          </div>
+        </div>
+      </div>
+
+      <div id="dynamicEquipment"></div>
+
+      <div class="equipment-group">
+        <h3>تجهیزات دیگر (در صورت وجود)</h3>
+        <p class="step-desc">نام تجهیز و تعداد آن را وارد کنید.</p>
+        <div id="customEquipment"></div>
+        <button type="button" class="secondary" id="addCustom">+ افزودن تجهیز دیگر</button>
+      </div>
+    </section>
+
+    <!-- مرحله چهارم -->
+    <section class="card step hidden">
+      <h2 class="step-title">۴. امکانات و خدمات مورد نیاز</h2>
+      <p class="step-desc">موارد مورد نیاز خود را انتخاب کنید.</p>
+
+      <div class="field">
+        <label>آیا به کانوپی سایلنت نیاز دارید؟</label>
+        <div class="info">
+          کانوپی سایلنت، محفظه فلزی عایق‌بندی‌شده‌ای است که صدای ژنراتور را کاهش می‌دهد و از دستگاه در برابر شرایط محیطی و دسترسی غیرمجاز محافظت می‌کند.
+        </div>
+        <div class="options">
+          <label class="option"><input type="radio" name="canopy" value="بله"> بله</label>
+          <label class="option"><input type="radio" name="canopy" value="خیر"> خیر</label>
+          <label class="option"><input type="radio" name="canopy" value="نیاز به مشاوره دارم"> نیاز به مشاوره دارم</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>آیا به تابلو چنج‌اور اتوماتیک (ATS) نیاز دارید؟</label>
+        <div class="info">
+          تابلو ATS هنگام قطع برق شهر، ژنراتور را به‌صورت خودکار روشن کرده و برق مجموعه را به ژنراتور منتقل می‌کند. با وصل شدن برق شهر، مجدداً برق مجموعه به شبکه بازمی‌گردد.
+        </div>
+        <div class="options">
+          <label class="option"><input type="radio" name="ats" value="بله"> بله</label>
+          <label class="option"><input type="radio" name="ats" value="خیر"> خیر</label>
+          <label class="option"><input type="radio" name="ats" value="نیاز به مشاوره دارم"> نیاز به مشاوره دارم</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>چه خدمات دیگری نیاز دارید؟</label>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="services" value="تابلو برق و کنترل"> تابلو برق و کنترل</label>
+          <label class="option"><input type="checkbox" name="services" value="مخزن سوخت اضافی"> مخزن سوخت اضافی</label>
+          <label class="option"><input type="checkbox" name="services" value="نصب و راه‌اندازی"> نصب و راه‌اندازی</label>
+          <label class="option"><input type="checkbox" name="services" value="حمل و نقل"> حمل و نقل</label>
+          <label class="option"><input type="checkbox" name="services" value="سرویس و نگهداری"> سرویس و نگهداری</label>
+          <label class="option"><input type="checkbox" name="services" value="بازدید از محل"> بازدید از محل</label>
+          <label class="option"><input type="checkbox" name="services" value="تأمین قطعات"> تأمین قطعات</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- مرحله پنجم -->
+    <section class="card step hidden">
+      <h2 class="step-title">۵. زمان‌بندی و توضیحات</h2>
+      <p class="step-desc">برای پیگیری بهتر، زمان مورد نیاز خود را مشخص کنید.</p>
+
+      <div class="field">
+        <label>چه زمانی به دستگاه نیاز دارید؟</label>
+        <select name="timing">
+          <option value="">انتخاب کنید</option>
+          <option>فوری</option>
+          <option>تا یک ماه آینده</option>
+          <option>۱ تا ۳ ماه آینده</option>
+          <option>بیش از ۳ ماه آینده</option>
+          <option>در حال بررسی و تصمیم‌گیری</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>توضیحات تکمیلی</label>
+        <textarea name="notes" placeholder="اگر توضیح یا درخواست خاصی دارید، اینجا بنویسید..."></textarea>
+      </div>
+
+      <div class="info">
+        پس از ثبت فرم، اطلاعات شما برای بررسی کارشناسان فنی نیک‌سام ژنراتور ارسال خواهد شد.
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        ثبت درخواست و ارسال اطلاعات
+      </button>
+
+      <div id="result"></div>
+    </section>
+
+    <div class="navigation">
+      <button type="button" class="secondary hidden" id="prevBtn">مرحله قبل</button>
+      <button type="button" class="primary" id="nextBtn">مرحله بعد</button>
+    </div>
+
   </form>
- </main>
- <div class="footer">NIK SAM GENERATOR · تأمین و مشاوره تخصصی دیزل ژنراتور</div>
+
+  <div class="footer">
+    نیک‌سام ژنراتور | تأمین‌کننده انواع دیزل ژنراتور
+  </div>
 </div>
 
 <script>
-(function(){
-"use strict";
-const WORKER_URL="https://niksam-telegram.amir-fattahi002.workers.dev";
-const form=document.getElementById("form");
-const steps=[...document.querySelectorAll(".step")];
-const bar=document.getElementById("bar");
-const next=document.getElementById("next");
-const back=document.getElementById("back");
-const submit=document.getElementById("submit");
-let current=0;
+const WORKER_URL = "https://niksam-telegram.amir-fattahi002.workers.dev";
 
-const common=[
- ["روشنایی (لامپ LED)",0.02,"برآورد هر چراغ، کیلووات"],
- ["پریز و مصارف عمومی",0.15,"برآورد هر نقطه مصرف"],
- ["تجهیزات اداری و کامپیوتر",0.25,"برآورد هر دستگاه"]
-];
+const form = document.getElementById("leadForm");
+const steps = [...document.querySelectorAll(".step")];
+const progress = [...document.querySelectorAll("#progress span")];
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+const projectSelect = document.getElementById("project");
+const dynamicEquipment = document.getElementById("dynamicEquipment");
+const customEquipment = document.getElementById("customEquipment");
 
-const categories={
- "ساختمان مسکونی":[
-  ["آسانسور",7,"توان تقریبی هر دستگاه، کیلووات",true],
-  ["پمپ آب",2.2,"توان تقریبی هر پمپ، کیلووات",true],
-  ["پمپ آتش‌نشانی",15,"برآورد اولیه هر پمپ، کیلووات",true],
-  ["موتورخانه و مشعل",3,"برآورد هر مجموعه، کیلووات",true],
-  ["سیستم سرمایش مرکزی",5,"برآورد هر دستگاه، کیلووات",true]
- ],
- "تجاری و اداری":[
-  ["آسانسور",7,"کیلووات",true],["پمپ آب",2.2,"کیلووات",true],
-  ["سیستم تهویه و سرمایش",3,"کیلووات",true],
-  ["یخچال و تجهیزات فروشگاهی",0.5,"کیلووات",false],
-  ["تجهیزات آشپزخانه",2,"کیلووات",false]
- ],
- "کارخانه و صنعتی":[
-  ["الکتروموتور صنعتی",5.5,"کیلووات",true],
-  ["کمپرسور هوا",7.5,"کیلووات",true],
-  ["پمپ صنعتی",5.5,"کیلووات",true],
-  ["دستگاه تولیدی",5,"کیلووات",true],
-  ["خط تولید",15,"کیلووات",true],
-  ["سیستم تهویه صنعتی",3,"کیلووات",true]
- ],
- "سردخانه":[
-  ["کمپرسور سردخانه",15,"کیلووات",true],
-  ["فن کندانسور",1.5,"کیلووات",true],
-  ["فن اواپراتور",0.75,"کیلووات",true],
-  ["پمپ و تجهیزات جانبی",2.2,"کیلووات",true]
- ],
- "مرغداری":[
-  ["فن تهویه",1.5,"کیلووات",true],
-  ["سیستم دان‌خوری",1.5,"کیلووات",true],
-  ["سیستم آب‌خوری",0.75,"کیلووات",true],
-  ["هیتر",5,"کیلووات",false],
-  ["پمپ آب",2.2,"کیلووات",true],
-  ["سیستم خنک‌کننده",2,"کیلووات",true]
- ],
- "گلخانه":[
-  ["فن تهویه",1.5,"کیلووات",true],
-  ["پمپ آبیاری",2.2,"کیلووات",true],
-  ["سیستم سرمایش",3,"کیلووات",true],
-  ["سیستم گرمایش",5,"کیلووات",false],
-  ["موتور پرده و پنجره",0.75,"کیلووات",true]
- ],
- "بیمارستان و درمانی":[
-  ["آسانسور",7,"کیلووات",true],
-  ["پمپ آب",2.2,"کیلووات",true],
-  ["پمپ آتش‌نشانی",15,"کیلووات",true],
-  ["سیستم تهویه",5,"کیلووات",true],
-  ["تجهیزات پزشکی",2,"کیلووات",false],
-  ["تجهیزات آزمایشگاهی",2,"کیلووات",false]
- ],
- "پروژه ساختمانی و عمرانی":[
-  ["بالابر و جرثقیل",7.5,"کیلووات",true],
-  ["دستگاه جوش",5,"کیلووات",false],
-  ["بتونیر",3,"کیلووات",true],
-  ["پمپ آب",2.2,"کیلووات",true],
-  ["ابزار و تجهیزات کارگاهی",3,"کیلووات",false]
- ],
- "کشاورزی":[
-  ["پمپ چاه و آبیاری",7.5,"کیلووات",true],
-  ["الکتروموتور",5.5,"کیلووات",true],
-  ["دستگاه بسته‌بندی",3,"کیلووات",true],
-  ["تجهیزات دامداری",2,"کیلووات",false]
- ],
- "سایر":[
-  ["پمپ",2.2,"کیلووات",true],
-  ["الکتروموتور",5.5,"کیلووات",true],
-  ["سیستم سرمایش",3,"کیلووات",true],
-  ["تجهیزات عمومی",1,"کیلووات",false]
- ]
+let currentStep = 0;
+
+const equipmentLists = {
+  "مسکونی / ساختمان": [
+    "آسانسور",
+    "پمپ آب",
+    "پمپ سیرکولاسیون",
+    "مشعل و دیگ",
+    "هواکش",
+    "کولر و سیستم سرمایش",
+    "سیستم گرمایش برقی"
+  ],
+
+  "تجاری / اداری": [
+    "کامپیوتر و تجهیزات اداری",
+    "سرور و تجهیزات شبکه",
+    "سیستم تهویه مطبوع",
+    "آسانسور",
+    "پمپ آب",
+    "درب اتوماتیک و کرکره برقی",
+    "یخچال و فریزر"
+  ],
+
+  "کارخانه / صنعتی": [
+    "الکتروموتور",
+    "ماشین‌آلات خط تولید",
+    "کمپرسور",
+    "پمپ صنعتی",
+    "دستگاه جوش",
+    "هواکش صنعتی",
+    "سیستم تهویه",
+    "جرثقیل و بالابر"
+  ],
+
+  "سردخانه": [
+    "کمپرسور برودتی",
+    "فن اواپراتور",
+    "فن کندانسور",
+    "پمپ‌ها و تجهیزات جانبی",
+    "روشنایی و تجهیزات کنترلی"
+  ],
+
+  "مرغداری": [
+    "فن تهویه",
+    "سیستم دان‌خوری",
+    "سیستم آب‌خوری",
+    "هیتر",
+    "پمپ آب",
+    "سیستم پد خنک‌کننده",
+    "مه‌پاش"
+  ],
+
+  "گلخانه": [
+    "فن تهویه",
+    "پمپ آبیاری",
+    "پمپ کوددهی",
+    "سیستم گرمایشی",
+    "سیستم خنک‌کننده",
+    "موتور پنجره و دریچه",
+    "چراغ رشد گیاه"
+  ],
+
+  "بیمارستان / درمانی": [
+    "تجهیزات درمانی",
+    "تجهیزات آزمایشگاهی",
+    "سیستم تهویه و چیلر",
+    "آسانسور",
+    "پمپ آب",
+    "تجهیزات شبکه و سرور",
+    "یخچال دارو و واکسن"
+  ],
+
+  "پروژه ساختمانی": [
+    "جرثقیل برجی",
+    "بالابر کارگاهی",
+    "پمپ آب",
+    "دستگاه جوش",
+    "کمپرسور",
+    "روشنایی کارگاه",
+    "ماشین‌آلات ساختمانی"
+  ],
+
+  "کشاورزی": [
+    "پمپ آبیاری",
+    "پمپ چاه",
+    "سیستم آبیاری",
+    "تجهیزات دامداری و شیردوشی",
+    "سیستم تهویه",
+    "ماشین‌آلات کشاورزی"
+  ],
+
+  "سایر": [
+    "الکتروموتور",
+    "پمپ",
+    "سیستم تهویه",
+    "روشنایی",
+    "سایر مصرف‌کننده‌ها"
+  ]
 };
 
-function makeEquipment(container,items,prefix){
- container.innerHTML="";
- items.forEach((item,i)=>{
-  const row=document.createElement("div");
-  row.className="equipment";
-  const label=document.createElement("label");
-  label.textContent=item[0];
-  const small=document.createElement("small");
-  small.textContent=item[2];
-  label.appendChild(small);
-  const input=document.createElement("input");
-  input.type="number";input.min="0";input.step="1";input.value="0";
-  input.name=prefix+"_"+i+"_count";
-  input.dataset.watts=item[1];
-  input.dataset.item=item[0];
-  input.dataset.motor=item[3]?"yes":"no";
-  input.setAttribute("aria-label","تعداد "+item[0]);
-  row.append(label,input);
-  container.appendChild(row);
- });
-}
-makeEquipment(document.getElementById("commonList"),common,"common");
+function renderEquipment(){
+  const selected = projectSelect.value;
+  dynamicEquipment.innerHTML = "";
 
-function selectedUse(){
- return form.querySelector('input[name="use"]:checked')?.value||"";
-}
-function updateCategory(){
- const use=selectedUse();
- document.getElementById("residential").classList.toggle("hidden",use!=="ساختمان مسکونی");
- makeEquipment(document.getElementById("specificList"),categories[use]||categories["سایر"],"specific");
-}
-form.querySelectorAll('input[name="use"]').forEach(el=>el.addEventListener("change",updateCategory));
+  document.getElementById("unitsField").classList.toggle(
+    "hidden",
+    selected !== "مسکونی / ساختمان"
+  );
 
-let customIndex=0;
-document.getElementById("addCustom").addEventListener("click",()=>{
- const box=document.createElement("div");
- box.className="custom-row";
- box.innerHTML=`
-  <div class="grid">
-   <div class="field"><label>نام تجهیز</label><input name="custom_name_${customIndex}" placeholder="مثلاً دستگاه خاص"></div>
-   <div class="field"><label>تعداد</label><input name="custom_count_${customIndex}" type="number" min="0" value="1"></div>
-   <div class="field full"><label>توان هر دستگاه (کیلووات، اختیاری)</label><input name="custom_kw_${customIndex}" type="number" min="0" step="0.1" placeholder="در صورت اطلاع"></div>
-  </div>
-  <button type="button" class="secondary remove">حذف تجهیز</button>`;
- box.querySelector(".remove").addEventListener("click",()=>box.remove());
- document.getElementById("customList").appendChild(box);
- customIndex++;
-});
+  const items = equipmentLists[selected] || [];
+  if(!items.length) return;
 
-function showStep(){
- steps.forEach((s,i)=>s.classList.toggle("active",i===current));
- bar.style.width=((current+1)/steps.length*100)+"%";
- back.disabled=current===0;
- next.classList.toggle("hidden",current===steps.length-1);
- submit.classList.toggle("hidden",current!==steps.length-1);
- if(current===steps.length-1)showEstimate();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function validate(){
- const required=steps[current].querySelectorAll("[required]");
- for(const field of required){
-  if(field.type==="radio"){
-   if(!steps[current].querySelector('input[name="'+field.name+'"]:checked')){
-    alert("لطفاً اطلاعات ضروری این مرحله را تکمیل کنید.");return false;
-   }
-  }else if(!field.checkValidity()){field.reportValidity();return false;}
- }
- if(current===2){
-  const counts=[...steps[current].querySelectorAll('input[type="number"]')];
-  const any=counts.some(x=>Number(x.value)>0);
-  const custom=[...document.querySelectorAll(".custom-row input[name^='custom_name']")].some(x=>x.value.trim());
-  if(!any&&!custom){alert("لطفاً تعداد حداقل یک تجهیز را وارد کنید.");return false;}
- }
- return true;
-}
-next.addEventListener("click",()=>{
- if(!validate())return;
- if(current<steps.length-1){current++;showStep();}
-});
-back.addEventListener("click",()=>{
- if(current>0){current--;showStep();}
-});
+  const group = document.createElement("div");
+  group.className = "equipment-group";
 
-function collectEquipment(){
- const result=[];
- document.querySelectorAll("#commonList input,#specificList input").forEach(input=>{
-  const count=Number(input.value)||0;
-  if(count>0)result.push({
-   name:input.dataset.item,count:count,
-   kw:Number(input.dataset.watts)||0,
-   motor:input.dataset.motor==="yes"
+  const heading = document.createElement("h3");
+  heading.textContent = "تجهیزات اختصاصی این نوع پروژه";
+  group.appendChild(heading);
+
+  const grid = document.createElement("div");
+  grid.className = "equipment-grid";
+
+  items.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "equipment-item";
+
+    const label = document.createElement("label");
+    label.textContent = "تعداد " + item;
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.placeholder = "تعداد";
+    input.className = "qty";
+    input.dataset.equipment = item;
+
+    box.appendChild(label);
+    box.appendChild(input);
+    grid.appendChild(box);
   });
- });
- document.querySelectorAll(".custom-row").forEach(row=>{
-  const name=row.querySelector('input[name^="custom_name"]').value.trim();
-  const count=Number(row.querySelector('input[name^="custom_count"]').value)||0;
-  const kw=Number(row.querySelector('input[name^="custom_kw"]').value)||0;
-  if(name&&count>0)result.push({name,count,kw,motor:false});
- });
- return result;
+
+  group.appendChild(grid);
+  dynamicEquipment.appendChild(group);
 }
-function estimate(){
- const equipment=collectEquipment();
- const totalKw=equipment.reduce((sum,e)=>sum+e.count*e.kw,0);
- const motorKw=equipment.filter(e=>e.motor).reduce((sum,e)=>sum+e.count*e.kw,0);
- // برآورد اولیه با ضریب احتیاط و ضریب توان ۰٫۸؛ بدون جایگزینی بررسی جریان راه‌اندازی
- const estimateKva=Math.ceil((totalKw+motorKw*0.15)*1.25/0.8/10)*10;
- return {equipment,totalKw,estimateKva};
+
+projectSelect.addEventListener("change", renderEquipment);
+
+function addCustomRow(){
+  const row = document.createElement("div");
+  row.className = "custom-row";
+
+  const name = document.createElement("input");
+  name.type = "text";
+  name.placeholder = "نام تجهیز";
+  name.className = "custom-name";
+
+  const qty = document.createElement("input");
+  qty.type = "number";
+  qty.min = "0";
+  qty.placeholder = "تعداد";
+  qty.className = "custom-qty";
+
+  row.appendChild(name);
+  row.appendChild(qty);
+  customEquipment.appendChild(row);
 }
-function showEstimate(){
- const e=estimate();
- const box=document.getElementById("estimate");
- if(!e.totalKw){box.classList.add("hidden");return;}
- box.classList.remove("hidden");
- box.innerHTML="📊 برآورد اولیه بار انتخاب‌شده<br>"+
- "مجموع توان تقریبی: <b>"+e.totalKw.toFixed(1)+" کیلووات</b><br>"+
- "ظرفیت پیشنهادی اولیه ژنراتور: <strong>"+e.estimateKva+" کاوا</strong>"+
- "<div class='hint'>این عدد قطعی نیست؛ جریان راه‌اندازی، هم‌زمانی بارها و شرایط محل باید توسط کارشناس بررسی شود.</div>";
+
+document.getElementById("addCustom").addEventListener("click", addCustomRow);
+
+function showStep(index){
+  steps.forEach((step,i) => {
+    step.classList.toggle("hidden",i !== index);
+  });
+
+  progress.forEach((item,i) => {
+    item.classList.toggle("active",i <= index);
+  });
+
+  currentStep = index;
+  prevBtn.classList.toggle("hidden",index === 0);
+  nextBtn.classList.toggle("hidden",index === steps.length - 1);
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function val(name){
- const el=form.elements[name];
- if(!el)return "";
- if(el.length&&el[0]?.type==="radio"){
-  return form.querySelector('input[name="'+name+'"]:checked')?.value||"";
- }
- if(el.length&&el[0]?.type==="checkbox"){
-  return [...el].filter(x=>x.checked).map(x=>x.value);
- }
- return el.value||"";
+
+function validateStep(index){
+  const required = steps[index].querySelectorAll("[required]");
+
+  for(const field of required){
+    if(!field.checkValidity()){
+      field.reportValidity();
+      return false;
+    }
+  }
+
+  return true;
 }
-function fa(v){
- if(Array.isArray(v))return v.length?v.join("، "):"ثبت نشده";
- return v||"ثبت نشده";
+
+nextBtn.addEventListener("click",() => {
+  if(!validateStep(currentStep)) return;
+  if(currentStep < steps.length - 1) showStep(currentStep + 1);
+});
+
+prevBtn.addEventListener("click",() => {
+  if(currentStep > 0) showStep(currentStep - 1);
+});
+
+function value(name){
+  const field = form.elements.namedItem(name);
+  if(!field) return "";
+
+  if(field instanceof RadioNodeList){
+    return field.value || "";
+  }
+
+  return field.value || "";
 }
+
+function checkedValues(name){
+  return [...form.querySelectorAll('input[name="'+name+'"]:checked')]
+    .map(item => item.value);
+}
+
 function buildMessage(){
- const e=estimate();
- const data={
-  "نام مشتری":val("name"),
-  "شماره تماس":val("phone"),
-  "نام شرکت":val("company"),
-  "شهر پروژه":val("city"),
-  "نوع فضا":val("use"),
-  "تعداد واحد ساختمان":val("units"),
-  "سیستم آتش‌نشانی":val("fire"),
-  "نوع برق":val("phase"),
-  "محل نصب":val("place"),
-  "کانوپی":val("canopy"),
-  "تابلو ATS":val("ats"),
-  "خدمات جانبی":val("extras"),
-  "زمان موردنیاز":val("timing"),
-  "توضیحات مشتری":val("notes")
- };
- let msg="🟢 لید جدید | نیک‌سام ژنراتور\n";
- msg+="━━━━━━━━━━━━━━━━━━\n";
- msg+="👤 اطلاعات مشتری\n";
- ["نام مشتری","شماره تماس","نام شرکت","شهر پروژه"].forEach(k=>msg+="▪️ "+k+": "+fa(data[k])+"\n");
- msg+="\n🏢 مشخصات پروژه\n";
- ["نوع فضا","تعداد واحد ساختمان","سیستم آتش‌نشانی","محل نصب","نوع برق"].forEach(k=>{
-  if(data[k])msg+="▪️ "+k+": "+fa(data[k])+"\n";
- });
- msg+="\n⚡ تجهیزات انتخاب‌شده\n";
- if(e.equipment.length){
-  e.equipment.forEach(x=>msg+="▪️ "+x.name+" : "+x.count+" عدد\n");
- }else msg+="ثبت نشده\n";
- msg+="\n📊 برآورد اولیه توان\n";
- msg+="▪️ مجموع بار تقریبی: "+e.totalKw.toFixed(1)+" کیلووات\n";
- msg+="▪️ ظرفیت پیشنهادی اولیه: "+(e.totalKw?e.estimateKva+" کاوا":"قابل محاسبه نیست")+"\n";
- msg+="\n🔧 امکانات و خدمات\n";
- msg+="▪️ کانوپی: "+fa(data["کانوپی"])+"\n";
- msg+="▪️ تابلو ATS: "+fa(data["تابلو ATS"])+"\n";
- msg+="▪️ خدمات جانبی: "+fa(data["خدمات جانبی"])+"\n";
- msg+="\n🗓️ زمان موردنیاز: "+fa(data["زمان موردنیاز"])+"\n";
- msg+="\n📝 توضیحات مشتری:\n"+fa(data["توضیحات مشتری"])+"\n";
- msg+="\n━━━━━━━━━━━━━━━━━━\n";
- msg+="⚠️ توان پیشنهادی صرفاً برآورد اولیه است و نیاز به تأیید کارشناس دارد.\n";
- msg+="📩 سامانه هوشمند نیازسنجی نیک‌سام";
- return msg;
+  const lines = [];
+
+  lines.push("🟢 لید جدید | نیک‌سام ژنراتور");
+  lines.push("━━━━━━━━━━━━━━━━━━");
+  lines.push("👤 اطلاعات مشتری");
+  lines.push("نام: " + value("name"));
+  lines.push("📞 شماره تماس: " + value("phone"));
+
+  if(value("company")) lines.push("🏢 شرکت: " + value("company"));
+  lines.push("📍 شهر: " + value("city"));
+
+  lines.push("");
+  lines.push("📋 مشخصات پروژه");
+  lines.push("نوع پروژه: " + value("project"));
+
+  if(value("units")) lines.push("تعداد واحد ساختمان: " + value("units"));
+  if(value("location")) lines.push("محل نصب: " + value("location"));
+  if(value("phase")) lines.push("نوع برق: " + value("phase"));
+
+  lines.push("");
+  lines.push("⚙️ تجهیزات و تعداد مصرف‌کننده‌ها");
+
+  const commonInputs = [...document.querySelectorAll("#commonEquipment .qty")];
+
+  commonInputs.forEach(input => {
+    if(input.value && Number(input.value) > 0){
+      lines.push(input.name + ": " + input.value);
+    }
+  });
+
+  const dynamicInputs = [...dynamicEquipment.querySelectorAll(".qty")];
+
+  dynamicInputs.forEach(input => {
+    if(input.value && Number(input.value) > 0){
+      lines.push(input.dataset.equipment + ": " + input.value + " عدد");
+    }
+  });
+
+  const customRows = [...customEquipment.querySelectorAll(".custom-row")];
+
+  customRows.forEach(row => {
+    const name = row.querySelector(".custom-name").value.trim();
+    const qty = row.querySelector(".custom-qty").value;
+
+    if(name && qty && Number(qty) > 0){
+      lines.push(name + ": " + qty + " عدد");
+    }
+  });
+
+  lines.push("");
+  lines.push("🧰 امکانات و خدمات");
+
+  if(value("canopy")) lines.push("کانوپی سایلنت: " + value("canopy"));
+  if(value("ats")) lines.push("تابلو ATS: " + value("ats"));
+
+  const services = checkedValues("services");
+  if(services.length){
+    lines.push("خدمات درخواستی: " + services.join("، "));
+  }
+
+  if(value("timing")){
+    lines.push("");
+    lines.push("⏰ زمان مورد نیاز: " + value("timing"));
+  }
+
+  if(value("notes")){
+    lines.push("");
+    lines.push("📝 توضیحات مشتری:");
+    lines.push(value("notes"));
+  }
+
+  lines.push("");
+  lines.push("━━━━━━━━━━━━━━━━━━");
+  lines.push("👨‍🔧 بررسی و تعیین ظرفیت: بر عهده کارشناس فنی نیک‌سام");
+
+  return lines.join("\n");
 }
 
-form.addEventListener("submit",async event=>{
- event.preventDefault();
- if(!validate())return;
- submit.disabled=true;
- submit.textContent="در حال ارسال...";
- try{
-  const response=await fetch(WORKER_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:buildMessage()})
-  });
-  if(!response.ok)throw new Error("خطا در ارتباط با سرور");
-  const answer=await response.json();
-  if(!answer.ok)throw new Error("تلگرام ارسال را تأیید نکرد");
-  alert("درخواست شما با موفقیت برای نیک‌سام ارسال شد.");
-  form.reset();
-  document.getElementById("customList").innerHTML="";
-  customIndex=0;current=0;updateCategory();showStep();
- }catch(error){
-  console.error(error);
-  alert("ارسال درخواست انجام نشد. لطفاً دوباره تلاش کنید.");
- }finally{
-  submit.disabled=false;submit.textContent="ثبت درخواست";
- }
+form.addEventListener("submit",async event => {
+  event.preventDefault();
+
+  if(!validateStep(currentStep)) return;
+
+  const submitBtn = document.getElementById("submitBtn");
+  const result = document.getElementById("result");
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "در حال ارسال درخواست...";
+  result.innerHTML = "";
+
+  try{
+    const response = await fetch(WORKER_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        message:buildMessage()
+      })
+    });
+
+    if(!response.ok){
+      throw new Error("خطا در ارسال اطلاعات");
+    }
+
+    result.innerHTML =
+      '<div class="success">✅ درخواست شما با موفقیت ثبت شد. کارشناسان نیک‌سام در اولین فرصت با شما تماس خواهند گرفت.</div>';
+
+    submitBtn.textContent = "درخواست ثبت شد";
+
+    form.reset();
+    customEquipment.innerHTML = "";
+    renderEquipment();
+
+    setTimeout(() => {
+      showStep(0);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "ثبت درخواست و ارسال اطلاعات";
+    },3500);
+
+  }catch(error){
+    result.innerHTML =
+      '<div class="success" style="background:#fff1ef;border-color:#efc2bb;color:#a52a1a">❌ ارسال درخواست انجام نشد. لطفاً اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.</div>';
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "تلاش مجدد برای ارسال";
+  }
 });
-updateCategory();
-showStep();
-})();
+
+renderEquipment();
+showStep(0);
 </script>
 </body>
 </html>
