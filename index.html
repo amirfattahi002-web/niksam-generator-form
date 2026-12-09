@@ -308,7 +308,7 @@ button:disabled {
       <div class="bar" id="bar"></div>
     </div>
 
-    <form id="form" class="body">
+    <form id="form" class="body" novalidate>
 
       <!-- مرحله اول -->
       <section class="step active">
@@ -528,6 +528,8 @@ button:disabled {
   const back = document.getElementById("back");
   const submit = document.getElementById("submit");
 
+  const WORKER_URL = "https://niksam-telegram.amir-fattahi002.workers.dev";
+
   let current = 0;
 
   function showStep() {
@@ -592,16 +594,16 @@ button:disabled {
     }
   });
 
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     if (!validateStep()) return;
 
-    const data = new FormData(form);
+    const formData = new FormData(form);
     const result = {};
 
-    for (const [key, value] of data.entries()) {
-      if (result[key]) {
+    for (const [key, value] of formData.entries()) {
+      if (result[key] !== undefined) {
         if (!Array.isArray(result[key])) {
           result[key] = [result[key]];
         }
@@ -611,12 +613,41 @@ button:disabled {
       }
     }
 
-    console.log("اطلاعات فرم:", result);
+    submit.disabled = true;
+    submit.textContent = "در حال ارسال...";
 
-    alert(
-      "فرم آزمایشی با موفقیت تکمیل شد.\n\n" +
-      "توجه: اتصال ارسال اطلاعات به تلگرام هنوز راه‌اندازی نشده است."
-    );
+    try {
+      const response = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(result)
+      });
+
+      if (!response.ok) {
+        throw new Error("ارسال درخواست ناموفق بود");
+      }
+
+      const answer = await response.json();
+
+      if (!answer.ok) {
+        throw new Error("تلگرام درخواست را تأیید نکرد");
+      }
+
+      alert("درخواست شما با موفقیت برای نیک‌سام ارسال شد.");
+
+      form.reset();
+      current = 0;
+      showStep();
+
+    } catch (error) {
+      console.error("خطا در ارسال فرم:", error);
+      alert("ارسال درخواست انجام نشد. لطفاً اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "ثبت درخواست";
+    }
   });
 
   showStep();
